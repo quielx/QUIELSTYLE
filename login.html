@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Login - QUIELSTYLE</title>
+</head>
+<body>
+    <!-- Navegação Principal -->
+    <nav>
+        <div class="nav-brand" onclick="window.location.href='index.html'">QUIELSTYLE</div>
+        <div class="nav-links">
+            <p onclick="window.location.href='index.html'">Voltar</p>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon cart-icon" onclick="window.location.href='checkout.html'" title="Carrinho de Compras">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção de Login -->
+    <section class="login-section">
+        <div class="login-container">
+            <!-- Aba de Login -->
+            <div class="login-form" id="loginForm">
+                <h1>Entrar na Sua Conta</h1>
+                <p class="form-subtitle">Acesse sua conta QUIELSTYLE</p>
+
+                <form id="formLogin">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="seu@email.com" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Digite sua senha" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Lembrar-me
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar</button>
+                </form>
+
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <button class="btn-social google-btn">
+                    <i class="fab fa-google"></i> Entrar com Google
+                </button>
+                <button class="btn-social facebook-btn">
+                    <i class="fab fa-facebook"></i> Entrar com Facebook
+                </button>
+
+                <p class="toggle-form">
+                    Não tem conta? <a href="#" onclick="toggleForms(event)">Cadastre-se aqui</a>
+                </p>
+            </div>
+
+            <!-- Aba de Cadastro -->
+            <div class="register-form" id="registerForm" style="display: none;">
+                <h1>Criar Nova Conta</h1>
+                <p class="form-subtitle">Junte-se à comunidade QUIELSTYLE</p>
+
+                <form id="formRegister">
+                    <div class="form-group">
+                        <label for="fullname">Nome Completo</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                id="fullname" 
+                                name="fullname" 
+                                placeholder="Seu nome completo" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailRegister">Email</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input 
+                                type="email" 
+                                id="emailRegister" 
+                                name="email" 
+                                placeholder="seu@email.com" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordRegister">Senha</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input 
+                                type="password" 
+                                id="passwordRegister" 
+                                name="password" 
+                                placeholder="Crie uma senha forte" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordConfirm">Confirmar Senha</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input 
+                                type="password" 
+                                id="passwordConfirm" 
+                                name="passwordConfirm" 
+                                placeholder="Confirme sua senha" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox" required> Aceito os termos e condições
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Cadastrar</button>
+                </form>
+
+                <p class="toggle-form">
+                    Já tem conta? <a href="#" onclick="toggleForms(event)">Faça login aqui</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="arte.js"></script>
+    <script>
+        // Alternar entre Login e Cadastro
+        function toggleForms(e) {
+            e.preventDefault();
+            document.getElementById('loginForm').style.display = 
+                document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = 
+                document.getElementById('registerForm').style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Manipular envio de formulário de login
+        document.getElementById('formLogin')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simular login (depois será conectado com API/Banco de dados)
+            const user = {
+                email: email,
+                name: email.split('@')[0]
+            };
+
+            // Salvar no localStorage
+            localStorage.setItem('quielstyle_user', JSON.stringify(user));
+            localStorage.setItem('quielstyle_token', 'token_' + Date.now());
+
+            showNotification('✓ Login realizado com sucesso!', 3000);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+
+        // Manipular envio de formulário de cadastro
+        document.getElementById('formRegister')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('emailRegister').value;
+            const password = document.getElementById('passwordRegister').value;
+            const passwordConfirm = document.getElementById('passwordConfirm').value;
+
+            if (password !== passwordConfirm) {
+                showNotification('✗ As senhas não correspondem!', 3000);
+                return;
+            }
+
+            // Simular cadastro (depois será conectado com API/Banco de dados)
+            const user = {
+                name: fullname,
+                email: email,
+                createdAt: new Date().toISOString()
+            };
+
+            // Salvar no localStorage
+            localStorage.setItem('quielstyle_user', JSON.stringify(user));
+            localStorage.setItem('quielstyle_token', 'token_' + Date.now());
+
+            showNotification('✓ Cadastro realizado com sucesso!', 3000);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+
+        // Função de notificação
+        function showNotification(message, duration = 3000) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background-color: #111;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 4px;
+                font-size: 14px;
+                font-weight: 500;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, duration);
+        }
+    </script>
+</body>
+</html>

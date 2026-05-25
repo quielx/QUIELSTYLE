@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Carrinho - QUIELSTYLE</title>
+</head>
+<body>
+    <!-- Navegação Principal -->
+    <nav>
+        <div class="nav-brand" onclick="window.location.href='index.html'">QUIELSTYLE</div>
+        <div class="nav-links">
+            <p onclick="window.location.href='index.html'">Voltar</p>
+        </div>
+        <div class="nav-icons">
+            <div class="nav-icon user-icon" onclick="window.location.href='login.html'" title="Minha Conta">
+                <i class="fas fa-user-circle"></i>
+                <span class="user-status">Login</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção de Carrinho -->
+    <section class="checkout-section">
+        <div class="checkout-container">
+            <!-- Carrinho de Produtos -->
+            <div class="cart-items">
+                <h1>Seu Carrinho</h1>
+                <p class="cart-subtitle">Revise seus itens antes de finalizar</p>
+
+                <div class="items-list" id="cartItemsList">
+                    <!-- Itens do carrinho serão adicionados aqui -->
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                        <a href="index.html" class="btn-continue">Continuar Comprando</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo do Pedido -->
+            <div class="order-summary">
+                <h2>Resumo do Pedido</h2>
+
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Frete:</span>
+                    <span id="shipping">R$ 0,00</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Desconto:</span>
+                    <span id="discount" class="discount">R$ 0,00</span>
+                </div>
+
+                <div class="summary-item dropship-note">
+                    <span>Envio Dropshipping:</span>
+                    <span id="dropshipNote">Direto do fornecedor</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+
+                <!-- Cupom de Desconto -->
+                <div class="coupon-section">
+                    <input 
+                        type="text" 
+                        id="couponCode" 
+                        placeholder="Digite seu código de desconto"
+                        class="coupon-input"
+                    >
+                    <button onclick="applyCoupon()" class="btn-coupon">Aplicar</button>
+                </div>
+
+                <!-- Botões de Ação -->
+                <button onclick="proceedCheckout()" class="btn-checkout">
+                    <i class="fas fa-lock"></i> Finalizar Compra
+                </button>
+
+                <button onclick="continueShopping()" class="btn-continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Continuar Comprando
+                </button>
+
+                <!-- Formas de Pagamento -->
+                <div class="payment-methods">
+                    <h3>Formas de Pagamento</h3>
+                    <div class="method">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Cartão de Crédito</span>
+                    </div>
+                    <div class="method">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>PIX</span>
+                    </div>
+                    <div class="method">
+                        <i class="fas fa-university"></i>
+                        <span>Boleto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="arte.js"></script>
+    <script>
+        // Dados do carrinho (em um projeto real, viria do banco de dados)
+        const sampleCart = [
+            {
+                id: 1,
+                name: 'Camiseta Premium',
+                price: 89.90,
+                quantity: 1,
+                image: '👕'
+            },
+            {
+                id: 2,
+                name: 'Calça Jeans Exclusiva',
+                price: 159.90,
+                quantity: 1,
+                image: '👖'
+            }
+        ];
+
+        // Carregar carrinho
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            const cartItemsList = document.getElementById('cartItemsList');
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                        <a href="index.html" class="btn-continue">Continuar Comprando</a>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsList.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="item-image">${item.image}</div>
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p>R$ ${item.price.toFixed(2)}</p>
+                        <p class="item-supplier">Fornecedor: ${item.supplier || 'Parceiro Dropship'}</p>
+                        <p class="item-eta">Entrega: ${item.eta || '10-20 dias'}</p>
+                    </div>
+                    <div class="item-quantity">
+                        <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <input type="number" value="${item.quantity}" readonly>
+                        <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <div class="item-total">
+                        R$ ${(item.price * item.quantity).toFixed(2)}
+                    </div>
+                    <button onclick="removeItem(${item.id})" class="btn-remove">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            updateSummary();
+        }
+
+        // Atualizar quantidade
+        function updateQuantity(itemId, change) {
+            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== itemId);
+                }
+                localStorage.setItem('quielstyle_cart', JSON.stringify(cart));
+                loadCart();
+            }
+        }
+
+        // Remover item
+        function removeItem(itemId) {
+            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            cart = cart.filter(i => i.id !== itemId);
+            localStorage.setItem('quielstyle_cart', JSON.stringify(cart));
+            loadCart();
+            showNotification('Produto removido do carrinho', 2000);
+        }
+
+        // Atualizar resumo
+        function updateSummary() {
+            const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 200 ? 0 : 15.00;
+            const discount = JSON.parse(localStorage.getItem('quielstyle_discount')) || 0;
+            const total = subtotal + shipping - discount;
+
+            document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = `R$ ${shipping.toFixed(2)}`;
+            document.getElementById('discount').textContent = `R$ ${discount.toFixed(2)}`;
+            document.getElementById('dropshipNote').textContent = shipping === 0
+                ? 'Frete grátis pelos fornecedores parceiros'
+                : 'Envio direto do fornecedor';
+            document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Aplicar cupom
+        function applyCoupon() {
+            const couponCode = document.getElementById('couponCode').value;
+            const validCoupons = {
+                'PROMO10': 0.10,
+                'PROMO20': 0.20,
+                'WELCOME': 0.15
+            };
+
+            if (validCoupons[couponCode]) {
+                const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const discount = subtotal * validCoupons[couponCode];
+
+                localStorage.setItem('quielstyle_discount', discount);
+                updateSummary();
+                showNotification(`✓ Cupom aplicado! Desconto de R$ ${discount.toFixed(2)}`, 3000);
+            } else {
+                showNotification('✗ Cupom inválido', 2000);
+            }
+        }
+
+        // Prosseguir para checkout
+        function proceedCheckout() {
+            const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            const user = JSON.parse(localStorage.getItem('quielstyle_user'));
+
+            if (cart.length === 0) {
+                showNotification('Seu carrinho está vazio', 2000);
+                return;
+            }
+
+            if (!user) {
+                showNotification('Por favor, faça login para continuar', 2000);
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+
+            showNotification('✓ Processando pagamento...', 2000);
+            setTimeout(() => {
+                localStorage.removeItem('quielstyle_cart');
+                localStorage.removeItem('quielstyle_discount');
+                showNotification('✓ Compra realizada com sucesso!', 3000);
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 2000);
+        }
+
+        // Continuar comprando
+        function continueShopping() {
+            window.location.href = 'index.html';
+        }
+
+        // Função de notificação
+        function showNotification(message, duration = 3000) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background-color: #111;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 4px;
+                font-size: 14px;
+                font-weight: 500;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, duration);
+        }
+
+        // Carregar ao inicializar
+        loadCart();
+    </script>
+</body>
+</html>
