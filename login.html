@@ -166,15 +166,6 @@
     <!-- Scripts -->
     <script src="arte.js"></script>
     <script>
-        // Alternar entre Login e Cadastro
-        function toggleForms(e) {
-            e.preventDefault();
-            document.getElementById('loginForm').style.display = 
-                document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
-            document.getElementById('registerForm').style.display = 
-                document.getElementById('registerForm').style.display === 'none' ? 'block' : 'none';
-        }
-
         // Manipular envio de formulário de login
         document.getElementById('formLogin')?.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -226,35 +217,6 @@
                 window.location.href = 'index.html';
             }, 1500);
         });
-
-        // Função de notificação
-        function showNotification(message, duration = 3000) {
-            const notification = document.createElement('div');
-            notification.textContent = message;
-            notification.style.cssText = `
-                position: fixed;
-                top: 30px;
-                right: 30px;
-                background-color: #111;
-                color: white;
-                padding: 15px 25px;
-                border-radius: 4px;
-                font-size: 14px;
-                font-weight: 500;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-                z-index: 9999;
-                animation: slideInRight 0.3s ease-out;
-            `;
-
-            document.body.appendChild(notification);
-
-            setTimeout(() => {
-                notification.style.animation = 'slideOutRight 0.3s ease-out';
-                setTimeout(() => {
-                    notification.remove();
-                }, 300);
-            }, duration);
-        }
     </script>
 </body>
 </html>

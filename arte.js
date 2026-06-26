@@ -37,7 +37,7 @@ function initializeUserStatus() {
     }
 }
 
-// ===== PRODUTOS DROPSHIPPING =====
+// ===== PRODUTOS =====
 const products = [
     {
         id: 1,
@@ -407,6 +407,93 @@ window.addEventListener('load', () => {
     logPerformance();
     console.log('✓ QUIELSTYLE carregado com sucesso!');
 });
+
+// ===== FUNCTIONS DO LOGIN E CHECKOUT =====
+
+// Alternar entre Login e Cadastro
+function toggleForms(e) {
+    if (e) e.preventDefault();
+    document.getElementById('loginForm').style.display = 
+        document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = 
+        document.getElementById('registerForm').style.display === 'none' ? 'block' : 'none';
+}
+
+// Aplicar cupom de desconto
+function applyCoupon() {
+    const couponCode = document.getElementById('couponCode').value;
+    const validCoupons = {
+        'PROMO10': 0.10,
+        'PROMO20': 0.20,
+        'WELCOME': 0.15
+    };
+
+    if (validCoupons[couponCode]) {
+        const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const discount = subtotal * validCoupons[couponCode];
+
+        localStorage.setItem('quielstyle_discount', discount);
+        document.getElementById('couponCode').value = '';
+        showNotification(`✓ Cupom aplicado! Desconto de R$ ${discount.toFixed(2)}`, 3000);
+        updateSummary();
+    } else {
+        showNotification('✗ Cupom inválido', 2000);
+    }
+}
+
+// Atualizar resumo do pedido
+function updateSummary() {
+    const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const shipping = subtotal > 200 ? 0 : 15.00;
+    const discount = JSON.parse(localStorage.getItem('quielstyle_discount')) || 0;
+    const total = subtotal + shipping - discount;
+
+    if (document.getElementById('subtotal')) {
+        document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
+        document.getElementById('shipping').textContent = `R$ ${shipping.toFixed(2)}`;
+        document.getElementById('discount').textContent = `R$ ${discount.toFixed(2)}`;
+        document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
+        document.getElementById('dropshipNote').textContent = shipping === 0
+            ? 'Frete grátis pelos fornecedores parceiros'
+            : 'Envio direto do fornecedor';
+    }
+}
+
+// Prosseguir para checkout
+function proceedCheckout() {
+    const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
+    const user = JSON.parse(localStorage.getItem('quielstyle_user'));
+
+    if (cart.length === 0) {
+        showNotification('Seu carrinho está vazio', 2000);
+        return;
+    }
+
+    if (!user) {
+        showNotification('Por favor, faça login para continuar', 2000);
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 1500);
+        return;
+    }
+
+    showNotification('✓ Processando pagamento...', 2000);
+    setTimeout(() => {
+        localStorage.removeItem('quielstyle_cart');
+        localStorage.removeItem('quielstyle_discount');
+        showNotification('✓ Compra realizada com sucesso!', 3000);
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 2000);
+    }, 2000);
+}
+
+// Continuar comprando
+function continueShopping() {
+    window.location.href = 'index.html';
+}
 
 // ===== EASTER EGG =====
 // Segredo da Nike: digitar "nike" para ver uma mensagem
