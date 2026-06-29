@@ -79,15 +79,15 @@
                         placeholder="Digite seu código de desconto"
                         class="coupon-input"
                     >
-                    <button onclick="applyCoupon()" class="btn-coupon">Aplicar</button>
-                </div>
+<button type="button" onclick="applyCoupon()" class="btn-coupon">Aplicar</button>
+                    </div>
 
-                <!-- Botões de Ação -->
-                <button onclick="proceedCheckout()" class="btn-checkout">
-                    <i class="fas fa-lock"></i> Finalizar Compra
-                </button>
+                    <!-- Botões de Ação -->
+                    <button type="button" onclick="proceedCheckout()" class="btn-checkout">
+                        <i class="fas fa-lock"></i> Finalizar Compra
+                    </button>
 
-                <button onclick="continueShopping()" class="btn-continue-shopping">
+                    <button type="button" onclick="continueShopping()" class="btn-continue-shopping">
                     <i class="fas fa-arrow-left"></i> Continuar Comprando
                 </button>
 
@@ -151,6 +151,7 @@
                         <a href="index.html" class="btn-continue">Continuar Comprando</a>
                     </div>
                 `;
+                updateSummary();
                 return;
             }
 

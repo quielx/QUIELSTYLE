@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Login - QUIELSTYLE</title>
 </head>
+
 <body>
     <!-- Navegação Principal -->
     <nav>
@@ -25,37 +27,26 @@
     <!-- Seção de Login -->
     <section class="login-section">
         <div class="login-container">
-            <!-- Aba de Login -->
             <div class="login-form" id="loginForm">
                 <h1>Entrar na Sua Conta</h1>
                 <p class="form-subtitle">Acesse sua conta QUIELSTYLE</p>
 
-                <form id="formLogin">
+                <div id="feedbackMessage" class="form-feedback" aria-live="polite"></div>
+
+                <form id="formLogin" action="autenticar.php" method="POST">
                     <div class="form-group">
                         <label for="email">Email</label>
                         <div class="input-group">
                             <i class="fas fa-envelope"></i>
-                            <input 
-                                type="email" 
-                                id="email" 
-                                name="email" 
-                                placeholder="seu@email.com" 
-                                required
-                            >
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="password">Senha</label>
+                        <label for="senha">Senha</label>
                         <div class="input-group">
                             <i class="fas fa-lock"></i>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                placeholder="Digite sua senha" 
-                                required
-                            >
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
                         </div>
                     </div>
 
@@ -66,17 +57,17 @@
                         <a href="#" class="forgot-password">Esqueceu a senha?</a>
                     </div>
 
-                    <button type="submit" class="btn-submit">Entrar</button>
+                    <button type="submit" name="submit" class="btn-submit">Entrar</button>
                 </form>
 
                 <div class="divider">
                     <span>ou</span>
                 </div>
 
-                <button class="btn-social google-btn">
+                <button type="button" class="btn-social google-btn">
                     <i class="fab fa-google"></i> Entrar com Google
                 </button>
-                <button class="btn-social facebook-btn">
+                <button type="button" class="btn-social facebook-btn">
                     <i class="fab fa-facebook"></i> Entrar com Facebook
                 </button>
 
@@ -85,23 +76,16 @@
                 </p>
             </div>
 
-            <!-- Aba de Cadastro -->
             <div class="register-form" id="registerForm" style="display: none;">
                 <h1>Criar Nova Conta</h1>
                 <p class="form-subtitle">Junte-se à comunidade QUIELSTYLE</p>
 
-                <form id="formRegister">
+                <form id="formRegister" action="cadastro.php" method="POST">
                     <div class="form-group">
-                        <label for="fullname">Nome Completo</label>
+                        <label for="nome">Nome</label>
                         <div class="input-group">
                             <i class="fas fa-user"></i>
-                            <input 
-                                type="text" 
-                                id="fullname" 
-                                name="fullname" 
-                                placeholder="Seu nome completo" 
-                                required
-                            >
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
                         </div>
                     </div>
 
@@ -109,41 +93,23 @@
                         <label for="emailRegister">Email</label>
                         <div class="input-group">
                             <i class="fas fa-envelope"></i>
-                            <input 
-                                type="email" 
-                                id="emailRegister" 
-                                name="email" 
-                                placeholder="seu@email.com" 
-                                required
-                            >
+                            <input type="email" id="emailRegister" name="email" placeholder="seu@email.com" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="passwordRegister">Senha</label>
+                        <label for="senhaRegister">Senha</label>
                         <div class="input-group">
                             <i class="fas fa-lock"></i>
-                            <input 
-                                type="password" 
-                                id="passwordRegister" 
-                                name="password" 
-                                placeholder="Crie uma senha forte" 
-                                required
-                            >
+                            <input type="password" id="senhaRegister" name="senha" placeholder="Crie uma senha forte" required>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="passwordConfirm">Confirmar Senha</label>
+                        <label for="senhaConfirmar">Confirmar Senha</label>
                         <div class="input-group">
                             <i class="fas fa-lock"></i>
-                            <input 
-                                type="password" 
-                                id="passwordConfirm" 
-                                name="passwordConfirm" 
-                                placeholder="Confirme sua senha" 
-                                required
-                            >
+                            <input type="password" id="senhaConfirmar" name="senha_confirmar" placeholder="Confirme sua senha" required>
                         </div>
                     </div>
 
@@ -153,7 +119,7 @@
                         </label>
                     </div>
 
-                    <button type="submit" class="btn-submit">Cadastrar</button>
+                    <button type="submit" name="submit" class="btn-submit">Cadastrar</button>
                 </form>
 
                 <p class="toggle-form">
@@ -163,60 +129,24 @@
         </div>
     </section>
 
-    <!-- Scripts -->
     <script src="arte.js"></script>
     <script>
-        // Manipular envio de formulário de login
-        document.getElementById('formLogin')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const params = new URLSearchParams(window.location.search);
 
-            // Simular login (depois será conectado com API/Banco de dados)
-            const user = {
-                email: email,
-                name: email.split('@')[0]
-            };
-
-            // Salvar no localStorage
-            localStorage.setItem('quielstyle_user', JSON.stringify(user));
-            localStorage.setItem('quielstyle_token', 'token_' + Date.now());
-
-            showNotification('✓ Login realizado com sucesso!', 3000);
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 1500);
-        });
-
-        // Manipular envio de formulário de cadastro
-        document.getElementById('formRegister')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const fullname = document.getElementById('fullname').value;
-            const email = document.getElementById('emailRegister').value;
-            const password = document.getElementById('passwordRegister').value;
-            const passwordConfirm = document.getElementById('passwordConfirm').value;
-
-            if (password !== passwordConfirm) {
-                showNotification('✗ As senhas não correspondem!', 3000);
-                return;
+        if (feedbackMessage) {
+            if (params.get('erro') === '1') {
+                feedbackMessage.textContent = 'Email ou senha incorretos.';
+                feedbackMessage.className = 'form-feedback error';
+            } else if (params.get('cadastro') === 'sucesso') {
+                feedbackMessage.textContent = 'Cadastro realizado com sucesso! Faça login.';
+                feedbackMessage.className = 'form-feedback success';
+            } else if (params.get('cadastro') === 'erro') {
+                feedbackMessage.textContent = 'Não foi possível concluir o cadastro. Verifique os dados.';
+                feedbackMessage.className = 'form-feedback error';
             }
-
-            // Simular cadastro (depois será conectado com API/Banco de dados)
-            const user = {
-                name: fullname,
-                email: email,
-                createdAt: new Date().toISOString()
-            };
-
-            // Salvar no localStorage
-            localStorage.setItem('quielstyle_user', JSON.stringify(user));
-            localStorage.setItem('quielstyle_token', 'token_' + Date.now());
-
-            showNotification('✓ Cadastro realizado com sucesso!', 3000);
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 1500);
-        });
+        }
     </script>
 </body>
+
 </html>

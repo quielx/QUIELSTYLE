@@ -30,7 +30,7 @@ function initializeUserStatus() {
                 if (user) {
                     handleUserMenuClick(user);
                 } else {
-                    window.location.href = 'login.html';
+                    window.location.href = 'login.php';
                 }
             });
         }
@@ -105,7 +105,9 @@ function renderProducts(category = 'all') {
 
     const filtered = category === 'all'
         ? products
-        : products.filter(product => product.category === category);
+        : category === 'destaques'
+            ? products.slice(0, 4)
+            : products.filter(product => product.category === category);
 
     if (filtered.length === 0) {
         productGrid.innerHTML = '<p class="no-products">Nenhum produto encontrado para essa categoria.</p>';
@@ -118,9 +120,11 @@ function renderProducts(category = 'all') {
                 <img src="${product.image}" alt="${product.name}" loading="lazy">
             </div>
             <div class="product-details">
+                <div class="product-meta">
+                    <span class="product-badge">${product.category}</span>
+                    <span class="product-supplier">${product.supplier}</span>
+                </div>
                 <h3>${product.name}</h3>
-                <p class="product-category">Categoria: ${product.category}</p>
-                <p class="product-supplier">Fornecedor: ${product.supplier}</p>
                 <p class="product-eta">Entrega estimada: ${product.eta}</p>
                 <div class="product-footer">
                     <span class="price">R$ ${product.price.toFixed(2)}</span>
@@ -172,7 +176,7 @@ function initializeCartIcon() {
 
     if (cartIcon) {
         cartIcon.addEventListener('click', () => {
-            window.location.href = 'checkout.html';
+            window.location.href = 'checkout.php';
         });
     }
 }
@@ -265,7 +269,7 @@ function handleNavClick(element) {
 function handleCategoryClick(category) {
     console.log(`Categoria selecionada: ${category}`);
     renderProducts(category);
-    const label = category === 'all' ? 'todos os produtos' : category;
+    const label = category === 'all' ? 'todos os produtos' : category === 'destaques' ? 'destaques' : category;
     showNotification(`Mostrando ${label}`);
 }
 
@@ -424,7 +428,10 @@ function toggleForms(e) {
 
 // Aplicar cupom de desconto
 function applyCoupon() {
-    const couponCode = document.getElementById('couponCode').value;
+    const couponInput = document.getElementById('couponCode');
+    if (!couponInput) return;
+
+    const couponCode = couponInput.value.trim().toUpperCase();
     const validCoupons = {
         'PROMO10': 0.10,
         'PROMO20': 0.20,
@@ -437,7 +444,7 @@ function applyCoupon() {
         const discount = subtotal * validCoupons[couponCode];
 
         localStorage.setItem('quielstyle_discount', discount);
-        document.getElementById('couponCode').value = '';
+        couponInput.value = '';
         showNotification(`✓ Cupom aplicado! Desconto de R$ ${discount.toFixed(2)}`, 3000);
         updateSummary();
     } else {
@@ -477,7 +484,7 @@ function proceedCheckout() {
     if (!user) {
         showNotification('Por favor, faça login para continuar', 2000);
         setTimeout(() => {
-            window.location.href = 'login.html';
+            window.location.href = 'login.php';
         }, 1500);
         return;
     }
