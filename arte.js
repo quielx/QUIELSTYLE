@@ -260,7 +260,7 @@ function handleNavClick(element) {
             handleCategoryClick('destaques');
             break;
         case 'voltar':
-            window.location.href = 'index.html';
+            window.location.href = 'index.php';
             break;
     }
 }
@@ -495,14 +495,14 @@ function proceedCheckout() {
         localStorage.removeItem('quielstyle_discount');
         showNotification('✓ Compra realizada com sucesso!', 3000);
         setTimeout(() => {
-            window.location.href = 'index.html';
+            window.location.href = 'index.php';
         }, 2000);
     }, 2000);
 }
 
 // Continuar comprando
 function continueShopping() {
-    window.location.href = 'index.html';
+    window.location.href = 'index.php';
 }
 
 // ===== EASTER EGG =====
