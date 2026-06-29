@@ -77,21 +77,21 @@ const products = [
     },
     {
         id: 5,
-        name: 'Conjunto Infantil',
-        category: 'infantil',
+        name: '2 peças/Conjunto Óculos de Ciclismo Futurísticos Y2K, Óculos Esportivos Unissex Punk Hip Hop Adequados para Dirigir, Passeios Diários, Corrida, Caminhada e Atividades na Praia',
+        category: 'acessorios',
         price: 79.90,
-        image: 'https://via.placeholder.com/420x420/ffffff/111111?text=Conjunto+Infantil',
-        supplier: 'Kids Direct',
-        eta: '11-17 dias'
+        image: 'oculos.webp',
+        supplier: 'acessorios',
+        eta: '15-30 dias'
     },
     {
         id: 6,
-        name: 'Tênis Urbano',
-        category: 'destaques',
+        name: 'Calças Retas Casuais Vintage Coin de Ajuste Relaxado de Alta Qualidade para Homens',
+        category: 'masculina',
         price: 199.90,
-        image: 'https://via.placeholder.com/420x420/ffffff/111111?text=T%C3%AAnis+Urbano',
-        supplier: 'Sneaker Source',
-        eta: '8-13 dias'
+        image: 'calcaSocial.webp',
+        supplier: 'Dropship Masculino',
+        eta: '15-30 dias'
     }
 ];
 
@@ -245,6 +245,9 @@ function handleNavClick(element) {
             break;
         case 'infantil':
             handleCategoryClick('infantil');
+            break;
+        case 'acessorios':
+            handleCategoryClick('acessorios');
             break;
         case 'ofertas':
             handleCategoryClick('all');
@@ -502,7 +505,9 @@ const konamiCode = ['n', 'i', 'k', 'e'];
 
 document.addEventListener('keydown', (e) => {
     secretCode.push(e.key.toLowerCase());
-    secretCode.splice(-konamiCode.length - 1);
+    if (secretCode.length > konamiCode.length) {
+        secretCode.splice(0, secretCode.length - konamiCode.length);
+    }
     
     if (secretCode.join('').includes(konamiCode.join(''))) {
         showNotification('🏃‍♂️ Just Do It!', 4000);

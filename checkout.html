@@ -118,14 +118,14 @@
         const sampleCart = [
             {
                 id: 1,
-                name: 'Camiseta Premium',
+                name: 'kit 3 regata americana gringa premium ribana style street trap maromba academia carnaval',
                 price: 89.90,
                 quantity: 1,
                 image: '👕'
             },
             {
                 id: 2,
-                name: 'Calça Jeans Exclusiva',
+                name: 'Calça Baggy Denim',
                 price: 159.90,
                 quantity: 1,
                 image: '👖'
@@ -156,7 +156,7 @@
 
             cartItemsList.innerHTML = cart.map(item => `
                 <div class="cart-item">
-                    <div class="item-image">${item.image}</div>
+                    <div class="item-image">${item.image && item.image.includes('.') ? `<img src="${item.image}" alt="${item.name}">` : item.image}</div>
                     <div class="item-details">
                         <h3>${item.name}</h3>
                         <p>R$ ${item.price.toFixed(2)}</p>
