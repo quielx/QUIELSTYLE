@@ -1,15 +1,123 @@
-// ===== QUIELSTYLE - JavaScript Premium =====
+// ===== QUIELSTYLE - Catálogo Premium =====
+
+let currentCategory = 'all';
+let currentSearch = '';
+let currentSort = 'relevancia';
+
+const catalogConfigs = {
+    masculina: {
+        label: 'Masculina',
+        pieces: ['Camiseta', 'Jaqueta', 'Calça', 'Bermuda', 'Camisa', 'Moletom', 'Polo', 'Short', 'Casaco', 'Tênis'],
+        adjectives: ['Street', 'Minimal', 'Essencial', 'Premium', 'Urban', 'Reto', 'Oversized', 'Modern', 'Clean', 'Atemporal']
+    },
+    feminina: {
+        label: 'Feminina',
+        pieces: ['Blusa', 'Vestido', 'Saia', 'Calça', 'Casaco', 'Camisa', 'Croptop', 'Conjunto', 'Jaqueta', 'Bolsinha'],
+        adjectives: ['Chic', 'Elegante', 'Feminino', 'Soft', 'Trendy', 'Vibrante', 'Glow', 'Studio', 'Luxe', 'Boho']
+    },
+    acessorios: {
+        label: 'Acessórios',
+        pieces: ['Óculos', 'Bolsa', 'Cinto', 'Relógio', 'Brinco', 'Carteira', 'Lenço', 'Pulseira', 'Boné', 'Mochila'],
+        adjectives: ['Essencial', 'Refinado', 'Premium', 'Minimal', 'Y2K', 'Fashion', 'Modern', 'Bold', 'Glow', 'Street']
+    },
+    infantil: {
+        label: 'Infantil',
+        pieces: ['Conjunto', 'Camisa', 'Short', 'Vestido', 'Jaqueta', 'Pijama', 'Calça', 'Body', 'Blusinha', 'Macacão'],
+        adjectives: ['Colorido', 'Confortável', 'Cute', 'Fun', 'Fresh', 'Playful', 'Duo', 'Bright', 'Sweet', 'Adorable']
+    }
+};
+
+let products = [];
 
 // Inicializar ao carregamento da página
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     initializeNavigation();
     initializeButtons();
     initializeScrollAnimations();
+    initializeRevealSections();
     initializeSmoothScroll();
     initializeUserStatus();
     initializeCartIcon();
+    initializeCatalogControls();
+    initializeMannequinSection();
+    await loadProducts();
     renderProducts();
 });
+
+async function loadProducts() {
+    try {
+        const response = await fetch('api/produtos.php');
+        const data = await response.json();
+        products = Array.isArray(data.produtos) ? data.produtos : [];
+        if (products.length === 0) {
+            products = generateProductCatalog();
+        }
+    } catch (error) {
+        products = generateProductCatalog();
+    }
+}
+
+function generateProductCatalog() {
+    const generated = [];
+
+    Object.entries(catalogConfigs).forEach(([category, config], categoryIndex) => {
+        for (let i = 1; i <= 100; i += 1) {
+            const price = Number((39 + categoryIndex * 8 + (i % 12) * 7 + (i % 5) * 3).toFixed(2));
+            const discount = [10, 15, 20, 25, 30][(i + categoryIndex) % 5];
+            const rating = (4 + ((i + categoryIndex) % 6) / 10).toFixed(1);
+            const piece = config.pieces[(i + categoryIndex) % config.pieces.length];
+            const adjective = config.adjectives[(i + categoryIndex) % config.adjectives.length];
+            const title = `${adjective} ${piece}`;
+            const description = `${config.label} com acabamento premium, caimento moderno e visual impecável para o dia a dia.`;
+            const image = `https://picsum.photos/seed/${category}-${i}/900/1200`;
+
+            generated.push({
+                id: generated.length + 1,
+                name: `${title} ${i}`,
+                category,
+                price,
+                image,
+                supplier: `${config.label} Studio`,
+                eta: '15-30 dias',
+                discount,
+                rating,
+                description,
+                badge: i % 3 === 0 ? 'Novo' : 'Trending'
+            });
+        }
+    });
+
+    return generated;
+}
+
+function initializeCatalogControls() {
+    const searchInput = document.getElementById('searchInput');
+    const chips = document.querySelectorAll('.chip');
+    const sortSelect = document.getElementById('sortSelect');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (event) => {
+            currentSearch = event.target.value.trim().toLowerCase();
+            renderProducts();
+        });
+    }
+
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chips.forEach(item => item.classList.remove('active'));
+            chip.classList.add('active');
+            currentCategory = chip.getAttribute('data-category') || 'all';
+            renderProducts();
+        });
+    });
+
+    if (sortSelect) {
+        sortSelect.addEventListener('change', (event) => {
+            currentSort = event.target.value;
+            renderProducts();
+        });
+    }
+}
 
 // ===== INICIALIZAÇÃO DO USUÁRIO =====
 function initializeUserStatus() {
@@ -37,102 +145,76 @@ function initializeUserStatus() {
     }
 }
 
-// ===== PRODUTOS =====
-const products = [
-    {
-        id: 1,
-        name: 'kit 3 regata americana gringa premium ribana style street trap maromba academia carnaval',
-        category: 'masculina',
-        price: 89.90,
-        image: "camisa.webp",
-        supplier: 'Moda Global',
-        eta: '15-30 dias'
-    },
-    {
-        id: 2,
-        name: 'Calça Baggy Denim',
-        category: 'masculina',
-        price: 159.90,
-        image: "calçaBag.webp", 
-        supplier: 'Denim Dropship',
-        eta: '15-30 dias'
-    },
-    {
-        id: 3,
-        name: 'Calça Jeans Masculina Balão Reto Baggy Premium Streetwear Oversized Rapper Ganga Estilo Skatista Folgadas',
-        category: 'masculina',
-        price: 75.00,
-        image: "calçaJeans.webp",
-        supplier: 'Beleza da Estação',
-        eta: '15-30 dias'
-    },
-    {
-        id: 4,
-        name: 'Calça Jeans Masculina Balão Reto Baggy Premium Streetwear Oversized Rapper Ganga Estilo Skatista Folgadas',
-        category: 'feminina',
-        price: 160.00,
-        image: 'calçaFeminina.webp',
-        supplier: 'Estilo Dropship',
-        eta: '15-30 dias'
-    },
-    {
-        id: 5,
-        name: '2 peças/Conjunto Óculos de Ciclismo Futurísticos Y2K, Óculos Esportivos Unissex Punk Hip Hop Adequados para Dirigir, Passeios Diários, Corrida, Caminhada e Atividades na Praia',
-        category: 'acessorios',
-        price: 79.90,
-        image: 'oculos.webp',
-        supplier: 'acessorios',
-        eta: '15-30 dias'
-    },
-    {
-        id: 6,
-        name: 'Calças Retas Casuais Vintage Coin de Ajuste Relaxado de Alta Qualidade para Homens',
-        category: 'masculina',
-        price: 199.90,
-        image: 'calcaSocial.webp',
-        supplier: 'Dropship Masculino',
-        eta: '15-30 dias'
-    }
-];
-
 function getProductById(productId) {
     return products.find(prod => prod.id === productId);
 }
 
-function renderProducts(category = 'all') {
+function renderProducts() {
     const productGrid = document.getElementById('productGrid');
+    const stats = document.getElementById('catalogStats');
     if (!productGrid) return;
 
-    const filtered = category === 'all'
-        ? products
-        : category === 'destaques'
-            ? products.slice(0, 4)
-            : products.filter(product => product.category === category);
+    let filtered = [...products];
+
+    if (currentCategory !== 'all' && currentCategory !== 'destaques') {
+        filtered = filtered.filter(product => product.category === currentCategory);
+    }
+
+    if (currentCategory === 'destaques') {
+        filtered = filtered.slice(0, 24);
+    }
+
+    if (currentSearch) {
+        filtered = filtered.filter(product =>
+            product.name.toLowerCase().includes(currentSearch) ||
+            product.description.toLowerCase().includes(currentSearch) ||
+            product.category.toLowerCase().includes(currentSearch)
+        );
+    }
+
+    if (currentSort === 'preco-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+    } else if (currentSort === 'preco-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+    } else if (currentSort === 'novidade') {
+        filtered.sort((a, b) => b.id - a.id);
+    }
+
+    if (stats) {
+        stats.innerHTML = `Mostrando <strong>${filtered.length}</strong> peças de um catálogo com <strong>${products.length}</strong> itens.`;
+    }
 
     if (filtered.length === 0) {
-        productGrid.innerHTML = '<p class="no-products">Nenhum produto encontrado para essa categoria.</p>';
+        productGrid.innerHTML = '<p class="no-products">Nenhuma peça encontrada com esses filtros.</p>';
         return;
     }
 
-    productGrid.innerHTML = filtered.map(product => `
-        <article class="product-card">
-            <div class="product-image">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
-            </div>
-            <div class="product-details">
-                <div class="product-meta">
-                    <span class="product-badge">${product.category}</span>
-                    <span class="product-supplier">${product.supplier}</span>
+    productGrid.innerHTML = filtered.map(product => {
+        const oldPrice = (product.price / (1 - product.discount / 100)).toFixed(2);
+        return `
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">-${product.discount}%</span>
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
                 </div>
-                <h3>${product.name}</h3>
-                <p class="product-eta">Entrega estimada: ${product.eta}</p>
-                <div class="product-footer">
-                    <span class="price">R$ ${product.price.toFixed(2)}</span>
-                    <button class="btn-product" onclick="addToCart(${product.id})">Adicionar ao carrinho</button>
+                <div class="product-details">
+                    <div class="product-meta">
+                        <span class="product-badge">${catalogConfigs[product.category].label}</span>
+                        <span class="product-rating"><i class="fas fa-star"></i> ${product.rating}</span>
+                    </div>
+                    <h3>${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-footer">
+                        <div class="price-block">
+                            <span class="price">R$ ${product.price.toFixed(2)}</span>
+                            <span class="price-old">R$ ${oldPrice}</span>
+                        </div>
+                        <button class="btn-product" onclick="addToCart(${product.id})">Adicionar</button>
+                    </div>
                 </div>
-            </div>
-        </article>
-    `).join('');
+            </article>
+        `;
+    }).join('');
 }
 
 function addToCart(product) {
@@ -169,9 +251,6 @@ function handleUserMenuClick(user) {
 // ===== GERENCIAMENTO DO CARRINHO =====
 function initializeCartIcon() {
     const cartIcon = document.querySelector('.cart-icon');
-    const cartBadge = document.querySelector('.cart-badge');
-
-    // Atualizar badge do carrinho
     updateCartBadge();
 
     if (cartIcon) {
@@ -199,26 +278,24 @@ function updateCartBadge() {
 // ===== NAVEGAÇÃO =====
 function initializeNavigation() {
     const navLinks = document.querySelectorAll('.nav-links p');
-    
+
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             handleNavClick(link);
         });
-        
+
         link.addEventListener('mouseenter', () => {
             link.style.color = '#000';
         });
-        
+
         link.addEventListener('mouseleave', () => {
             link.style.color = '#111';
         });
     });
-    
-    // Adicionar scroll listener para efeito navbar
+
     window.addEventListener('scroll', updateNavbarStyle);
 }
 
-// Atualizar estilo da navbar ao scroll
 function updateNavbarStyle() {
     const nav = document.querySelector('nav');
     if (window.scrollY > 10) {
@@ -228,19 +305,15 @@ function updateNavbarStyle() {
     }
 }
 
-// Manipular clique na navegação
 function handleNavClick(element) {
     const clickedText = element.innerText.toLowerCase();
-    console.log(`Navegando para: ${clickedText}`);
-    
-    // Efeito visual de clique
+
     element.style.opacity = '0.6';
     setTimeout(() => {
         element.style.opacity = '1';
     }, 200);
-    
-    // Aqui você pode adicionar redirecionamento ou filtros
-    switch(clickedText) {
+
+    switch (clickedText) {
         case 'masculina':
             handleCategoryClick('masculina');
             break;
@@ -265,10 +338,13 @@ function handleNavClick(element) {
     }
 }
 
-// Manipular clique de categoria
 function handleCategoryClick(category) {
-    console.log(`Categoria selecionada: ${category}`);
-    renderProducts(category);
+    currentCategory = category;
+    currentSearch = '';
+    if (document.getElementById('searchInput')) {
+        document.getElementById('searchInput').value = '';
+    }
+    renderProducts();
     const label = category === 'all' ? 'todos os produtos' : category === 'destaques' ? 'destaques' : category;
     showNotification(`Mostrando ${label}`);
 }
@@ -276,7 +352,7 @@ function handleCategoryClick(category) {
 // ===== BOTÕES =====
 function initializeButtons() {
     const ctaButton = document.querySelector('.cta-button');
-    
+
     if (ctaButton) {
         ctaButton.addEventListener('click', handleCTAClick);
         ctaButton.addEventListener('mousedown', () => {
@@ -288,18 +364,16 @@ function initializeButtons() {
     }
 }
 
-// Manipular clique no botão CTA
 function handleCTAClick() {
     const target = document.getElementById('produtos');
     if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    showNotification('Explorando coleção dropshipping...', 2000);
+    showNotification('Explorando catálogo premium...', 2000);
 }
 
 // ===== SCROLL ANIMATIONS =====
 function initializeScrollAnimations() {
-    // Observer para animar elementos ao scrollar
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -311,8 +385,7 @@ function initializeScrollAnimations() {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     });
-    
-    // Observar seção de contato
+
     const contactSection = document.querySelector('.contact');
     if (contactSection) {
         contactSection.style.opacity = '0';
@@ -320,6 +393,121 @@ function initializeScrollAnimations() {
         contactSection.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
         observer.observe(contactSection);
     }
+}
+
+function initializeRevealSections() {
+    const sections = document.querySelectorAll('.reveal-on-scroll');
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.18,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    sections.forEach(section => observer.observe(section));
+}
+
+function initializeMannequinSection() {
+    const skinColor = document.getElementById('skinColor');
+    const garmentColor = document.getElementById('garmentColor');
+    const mannequin = document.getElementById('mannequin');
+    const outfitGallery = document.getElementById('outfitGallery');
+    const previewImage = document.getElementById('previewImage');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewPrice = document.getElementById('previewPrice');
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const mannequinShell = document.querySelector('.mannequin-shell');
+
+    if (!skinColor || !garmentColor || !mannequin || !outfitGallery) return;
+
+    const lookOptions = [
+        { look: 'camisa', title: 'Camisa Oversized', desc: 'Modelagem ampla e confortável, perfeita para looks urbanos.', price: 'R$ 149', priceValue: 149, color: '#4f46e5', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80' },
+        { look: 'jaqueta', title: 'Jaqueta Premium', desc: 'Estilo urbano com acabamento sofisticado e estrutura impecável.', price: 'R$ 289', priceValue: 289, color: '#1f2937', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80' },
+        { look: 'vestido', title: 'Vestido Midi', desc: 'Elegância leve para quem quer um visual refinado e moderno.', price: 'R$ 229', priceValue: 229, color: '#ec4899', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80' },
+        { look: 'calca', title: 'Calça Slim', desc: 'Silhueta elegante e versátil para o seu dia a dia.', price: 'R$ 179', priceValue: 179, color: '#2563eb', image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80' },
+        { look: 'tenis', title: 'Tênis Street', desc: 'Conforto e presença visual para completar qualquer look.', price: 'R$ 199', priceValue: 199, color: '#0f766e', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    let selectedLook = lookOptions[0];
+
+    function updatePreviewCard() {
+        if (!previewImage || !previewTitle || !previewDesc || !previewPrice) return;
+        previewImage.src = selectedLook.image;
+        previewImage.alt = selectedLook.title;
+        previewTitle.textContent = selectedLook.title;
+        previewDesc.textContent = selectedLook.desc;
+        previewPrice.textContent = selectedLook.price;
+    }
+
+    function updateMannequin() {
+        mannequin.style.setProperty('--skin', skinColor.value);
+        mannequin.style.setProperty('--garment', garmentColor.value || selectedLook.color);
+        mannequin.setAttribute('data-look', selectedLook.look);
+        updatePreviewCard();
+    }
+
+    [skinColor, garmentColor].forEach(input => {
+        input.addEventListener('input', updateMannequin);
+        input.addEventListener('change', updateMannequin);
+    });
+
+    outfitGallery.addEventListener('click', (event) => {
+        const tile = event.target.closest('.outfit-tile');
+        if (!tile) return;
+
+        const buttons = outfitGallery.querySelectorAll('.outfit-tile');
+        buttons.forEach(item => item.classList.remove('active'));
+        tile.classList.add('active');
+
+        const found = lookOptions.find(option => option.look === tile.getAttribute('data-look'));
+        if (found) {
+            selectedLook = found;
+            updateMannequin();
+        }
+    });
+
+    if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', () => {
+            addToCart({
+                id: `look-${selectedLook.look}`,
+                name: selectedLook.title,
+                price: selectedLook.priceValue,
+                description: selectedLook.desc,
+                category: 'mannequin',
+                image: selectedLook.image,
+                supplier: 'QuielStyle',
+                eta: 'Pronto para vestir',
+                discount: 0,
+                rating: '4.9',
+                badge: 'Novo'
+            });
+            showNotification(`✓ ${selectedLook.title} adicionado ao carrinho!`);
+        });
+    }
+
+    if (mannequinShell) {
+        mannequinShell.addEventListener('mousemove', (event) => {
+            const rect = mannequinShell.getBoundingClientRect();
+            const offsetX = (event.clientX - rect.left) / rect.width - 0.5;
+            const offsetY = (event.clientY - rect.top) / rect.height - 0.5;
+            mannequinShell.style.setProperty('--rotate-y', `${(offsetX * 12).toFixed(1)}deg`);
+            mannequinShell.style.setProperty('--rotate-x', `${(-offsetY * 10).toFixed(1)}deg`);
+        });
+
+        mannequinShell.addEventListener('mouseleave', () => {
+            mannequinShell.style.setProperty('--rotate-y', '0deg');
+            mannequinShell.style.setProperty('--rotate-x', '0deg');
+        });
+    }
+
+    updateMannequin();
 }
 
 // ===== SMOOTH SCROLL =====
@@ -340,7 +528,6 @@ function initializeSmoothScroll() {
 
 // ===== NOTIFICAÇÕES =====
 function showNotification(message, duration = 3000) {
-    // Criar elemento de notificação
     const notification = document.createElement('div');
     notification.textContent = message;
     notification.style.cssText = `
@@ -357,8 +544,7 @@ function showNotification(message, duration = 3000) {
         z-index: 9999;
         animation: slideInRight 0.3s ease-out;
     `;
-    
-    // Adicionar animação ao documento
+
     if (!document.querySelector('style[data-notification]')) {
         const style = document.createElement('style');
         style.setAttribute('data-notification', 'true');
@@ -386,10 +572,9 @@ function showNotification(message, duration = 3000) {
         `;
         document.head.appendChild(style);
     }
-    
+
     document.body.appendChild(notification);
-    
-    // Remover notificação após duração
+
     setTimeout(() => {
         notification.style.animation = 'slideOutRight 0.3s ease-out';
         setTimeout(() => {

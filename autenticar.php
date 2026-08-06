@@ -1,9 +1,9 @@
 <?php
 session_start();
-include_once("config/conexao.php");
+require_once __DIR__ . '/config/conexao.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: login.php");
+    header('Location: login.php');
     exit();
 }
 
@@ -11,30 +11,25 @@ $email = trim($_POST['email'] ?? '');
 $senha = trim($_POST['senha'] ?? '');
 
 if ($email === '' || $senha === '') {
-    header("Location: login.php?erro=1");
+    header('Location: login.php?erro=1');
     exit();
 }
 
-$sql = "SELECT id, nome, email, senha FROM usuarios WHERE email = ?";
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("s", $email);
-$stmt->execute();
-$result = $stmt->get_result();
+$stmt = $conexao->prepare('SELECT id, nome, email, senha FROM usuarios WHERE email = ?');
+$stmt->execute([$email]);
+$usuario = $stmt->fetch();
 
-if ($result->num_rows === 1) {
-    $usuario = $result->fetch_assoc();
+if ($usuario && password_verify($senha, $usuario['senha'])) {
+    $_SESSION['usuario'] = [
+        'id' => (int) $usuario['id'],
+        'nome' => $usuario['nome'],
+        'email' => $usuario['email']
+    ];
 
-    if (password_verify($senha, $usuario['senha'])) {
-        $_SESSION['usuario'] = [
-            'id' => $usuario['id'],
-            'nome' => $usuario['nome'],
-            'email' => $usuario['email']
-        ];
-
-        header("Location: index.php");
-        exit();
-    }
+    session_regenerate_id(true);
+    header('Location: index.php');
+    exit();
 }
 
-header("Location: login.php?erro=1");
+header('Location: login.php?erro=1');
 exit();

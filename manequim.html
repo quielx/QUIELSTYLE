@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja QuielStyle | Manequim Interativo</title>
+  <style>
+    :root {
+      --skin: #f2c8a2;
+      --garment: #4f46e5;
+      --panel: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #243b53, #020617 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: rgba(15,23,42,0.84);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.34);
+      padding: 24px;
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.5;
+    }
+
+    .pill {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      border-color: transparent;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover,
+    .product-card.active {
+      transform: translateY(-2px);
+      border-color: #818cf8;
+      box-shadow: 0 8px 24px rgba(99,102,241,0.18);
+    }
+
+    .product-visual {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: rgba(129,140,248,0.18);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .product-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .product-card small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      color: #fbbf24;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .product-card .tag {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(129,140,248,0.18);
+      color: #e0e7ff;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .summary strong { display: block; margin-bottom: 4px; }
+    .summary span { color: var(--muted); font-size: 0.95rem; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #f59e0b, #fb923c); color: white; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: var(--text); }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .stage {
+      min-height: 600px;
+      border-radius: 22px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.16), rgba(255,255,255,0.02) 45%, transparent 70%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    .mannequin-shell {
+      width: 300px;
+      height: 500px;
+      display: grid;
+      place-items: center;
+      transform: rotateY(var(--rotate-y, 0deg));
+      transition: transform 0.3s ease;
+    }
+
+    .mannequin-3d {
+      position: relative;
+      width: 290px;
+      height: 470px;
+      animation: bob 3.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .shadow {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      width: 210px;
+      height: 40px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(0,0,0,0.25);
+      filter: blur(12px);
+      z-index: 0;
+    }
+
+    .head, .body, .arm, .leg, .foot, .garment {
+      position: absolute;
+      left: 50%;
+      transform-style: preserve-3d;
+    }
+
+    .head {
+      top: 10px;
+      width: 94px;
+      height: 104px;
+      background: linear-gradient(145deg, var(--skin), #e7b28a);
+      border-radius: 46% 46% 50% 50%;
+      transform: translateX(-50%);
+      box-shadow: inset -8px -8px 14px rgba(0,0,0,0.14);
+      z-index: 8;
+    }
+
+    .head::before, .head::after {
+      content: "";
+      position: absolute;
+      top: 41px;
+      width: 11px;
+      height: 11px;
+      background: #111827;
+      border-radius: 50%;
+    }
+
+    .head::before { left: 28px; }
+    .head::after { right: 28px; }
+
+    .body {
+      top: 112px;
+      width: 132px;
+      height: 152px;
+      background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+      border-radius: 28px 28px 24px 24px;
+      transform: translateX(-50%);
+      box-shadow: inset 0 -12px 18px rgba(15, 23, 42, 0.08);
+      z-index: 4;
+    }
+
+    .arm {
+      top: 122px;
+      width: 30px;
+      height: 130px;
+      background: linear-gradient(145deg, var(--skin), #e7b28a);
+      border-radius: 999px;
+      z-index: 3;
+    }
+
+    .arm-left { left: calc(50% - 78px); transform: rotate(18deg); }
+    .arm-right { left: calc(50% + 48px); transform: rotate(-18deg); }
+
+    .leg {
+      top: 254px;
+      width: 44px;
+      height: 142px;
+      background: linear-gradient(180deg, #f8fafc, #dbe3ea);
+      border-radius: 0 0 999px 999px;
+      z-index: 2;
+    }
+
+    .leg-left { left: calc(50% - 32px); }
+    .leg-right { left: calc(50% + 32px); }
+
+    .foot {
+      top: 390px;
+      width: 60px;
+      height: 24px;
+      background: #1f2937;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .foot-left { left: calc(50% - 60px); }
+    .foot-right { left: calc(50% + 2px); }
+
+    .garment {
+      display: none;
+      z-index: 6;
+      box-shadow: inset 0 -5px 12px rgba(0,0,0,0.16);
+      background: var(--garment);
+    }
+
+    .garment-top {
+      top: 126px;
+      left: 50%;
+      width: 122px;
+      height: 96px;
+      transform: translateX(-50%);
+      border-radius: 24px 24px 16px 16px;
+    }
+
+    .garment-bottom {
+      top: 214px;
+      left: 50%;
+      width: 112px;
+      height: 108px;
+      transform: translateX(-50%);
+      border-radius: 0 0 24px 24px;
+    }
+
+    .garment-dress-top {
+      top: 122px;
+      left: 50%;
+      width: 132px;
+      height: 132px;
+      transform: translateX(-50%);
+      border-radius: 26px 26px 72px 72px;
+    }
+
+    .garment-dress-bottom {
+      top: 246px;
+      left: 50%;
+      width: 132px;
+      height: 96px;
+      transform: translateX(-50%);
+      border-radius: 0 0 30px 30px;
+    }
+
+    .garment-shoe {
+      top: 396px;
+      width: 66px;
+      height: 28px;
+      border-radius: 999px 999px 10px 10px;
+      background: #111827;
+      box-shadow: inset 0 -4px 8px rgba(255,255,255,0.08);
+      z-index: 1;
+    }
+
+    .garment-shoe-left { left: calc(50% - 66px); }
+    .garment-shoe-right { left: calc(50% + 2px); }
+
+    .mannequin-3d[data-look="camisa"] .garment-top,
+    .mannequin-3d[data-look="camisa"] .garment-shoe { display: block; }
+
+    .mannequin-3d[data-look="jaqueta"] .garment-top { display: block; top: 112px; width: 132px; height: 118px; border-radius: 24px 24px 28px 28px; }
+
+    .mannequin-3d[data-look="vestido"] .garment-dress-top,
+    .mannequin-3d[data-look="vestido"] .garment-dress-bottom { display: block; }
+
+    .mannequin-3d[data-look="calca"] .garment-bottom { display: block; }
+
+    .mannequin-3d[data-look="tenis"] .garment-shoe { display: block; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .control-row { grid-template-columns: 1fr; }
+      .hero { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div>
+        <h1>QuielStyle — vitrine interativa</h1>
+        <p>Explore peças da coleção, escolha cores e veja o manequim vestir cada modelagem em uma experiência mais profissional e visual.</p>
+      </div>
+      <div class="pill">Coleção premium</div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="controls">
+          <div class="control-row">
+            <label>
+              Cor do manequim
+              <input id="skinColor" type="color" value="#f2c8a2" />
+            </label>
+            <label>
+              Cor da peça
+              <input id="garmentColor" type="color" value="#4f46e5" />
+            </label>
+          </div>
+        </div>
+
+        <div class="tab-bar" id="tabBar"></div>
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="summary" id="summaryBox">
+          <strong id="summaryName">Camisa Oversized</strong>
+          <span id="summaryPrice">R$ 149</span>
+          <br />
+          <span id="summaryMeta">Modelagem ampla e confortável para looks casuais.</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="buyBtn">Comprar</button>
+          <button class="btn btn-secondary" id="rotateBtn">Girar</button>
+          <button class="btn btn-secondary" id="toggleRotateBtn">Parar giro</button>
+        </div>
+      </div>
+
+      <div class="panel stage">
+        <div class="mannequin-shell" id="mannequinShell">
+          <div class="mannequin-3d" id="mannequin">
+            <div class="shadow"></div>
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+            <div class="leg leg-left"></div>
+            <div class="leg leg-right"></div>
+            <div class="foot foot-left"></div>
+            <div class="foot foot-right"></div>
+
+            <div class="garment garment-top"></div>
+            <div class="garment garment-bottom"></div>
+            <div class="garment garment-dress-top"></div>
+            <div class="garment garment-dress-bottom"></div>
+            <div class="garment garment-shoe garment-shoe-left"></div>
+            <div class="garment garment-shoe garment-shoe-right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Item adicionado ao carrinho</div>
+
+  <script>
+    const skinColor = document.getElementById('skinColor');
+    const garmentColor = document.getElementById('garmentColor');
+    const tabBar = document.getElementById('tabBar');
+    const productGrid = document.getElementById('productGrid');
+    const summaryName = document.getElementById('summaryName');
+    const summaryPrice = document.getElementById('summaryPrice');
+    const summaryMeta = document.getElementById('summaryMeta');
+    const mannequin = document.getElementById('mannequin');
+    const mannequinShell = document.getElementById('mannequinShell');
+    const buyBtn = document.getElementById('buyBtn');
+    const rotateBtn = document.getElementById('rotateBtn');
+    const toggleRotateBtn = document.getElementById('toggleRotateBtn');
+    const toast = document.getElementById('toast');
+
+    const products = [
+      { id: 1, name: 'Camisa Oversized', category: 'camisas', look: 'camisa', price: 'R$ 149', desc: 'Modelagem ampla e confortável para looks casuais.', color: '#4f46e5', emoji: '👕' },
+      { id: 2, name: 'Jaqueta de Couro', category: 'jaquetas', look: 'jaqueta', price: 'R$ 289', desc: 'Estilo urbano com acabamento premium.', color: '#1f2937', emoji: '🧥' },
+      { id: 3, name: 'Calça Slim', category: 'calças', look: 'calca', price: 'R$ 179', desc: 'Silhueta elegante e versátil para o dia a dia.', color: '#2563eb', emoji: '👖' },
+      { id: 4, name: 'Vestido Midi', category: 'vestidos', look: 'vestido', price: 'R$ 229', desc: 'Elegância leve para ocasiões especiais.', color: '#ec4899', emoji: '👗' },
+      { id: 5, name: 'Tênis Street', category: 'acessorios', look: 'tenis', price: 'R$ 199', desc: 'Conforto e impacto visual para compor o look.', color: '#0f766e', emoji: '👟' },
+      { id: 6, name: 'Blazer Minimalista', category: 'jaquetas', look: 'jaqueta', price: 'R$ 319', desc: 'Refinado e moderno para looks sofisticados.', color: '#7c3aed', emoji: '🧥' },
+      { id: 7, name: 'Camisa de Linho', category: 'camisas', look: 'camisa', price: 'R$ 169', desc: 'Tecido leve com acabamento clean.', color: '#f59e0b', emoji: '👔' },
+      { id: 8, name: 'Calça Alfaiataria', category: 'calças', look: 'calca', price: 'R$ 219', desc: 'Perfeita para compor looks profissionais.', color: '#0f172a', emoji: '👖' }
+    ];
+
+    const categories = ['todas', 'camisas', 'calças', 'jaquetas', 'vestidos', 'acessorios'];
+    let activeCategory = 'todas';
+    let selectedProduct = products[0];
+    let rotation = 0;
+    let autoRotate = true;
+    let rotateInterval = null;
+
+    function updateMannequin() {
+      document.documentElement.style.setProperty('--skin', skinColor.value);
+      document.documentElement.style.setProperty('--garment', garmentColor.value || selectedProduct.color);
+      mannequin.setAttribute('data-look', selectedProduct.look);
+      mannequinShell.style.setProperty('--rotate-y', `${rotation}deg`);
+    }
+
+    function renderTabs() {
+      tabBar.innerHTML = categories.map((category) => {
+        const label = category === 'todas' ? 'Todas' : category.charAt(0).toUpperCase() + category.slice(1);
+        return `<button class="tab-btn ${activeCategory === category ? 'active' : ''}" data-category="${category}">${label}</button>`;
+      }).join('');
+    }
+
+    function renderProducts() {
+      const filtered = activeCategory === 'todas' ? products : products.filter(item => item.category === activeCategory);
+      productGrid.innerHTML = filtered.map((product) => `
+        <div class="product-card ${selectedProduct.id === product.id ? 'active' : ''}" data-id="${product.id}">
+          <div class="product-visual">${product.emoji}</div>
+          <strong>${product.name}</strong>
+          <small>${product.desc}</small>
+          <span class="price">${product.price}</span>
+          <span class="tag">${product.category}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectProduct(product) {
+      selectedProduct = product;
+      garmentColor.value = product.color;
+      summaryName.textContent = product.name;
+      summaryPrice.textContent = product.price;
+      summaryMeta.textContent = product.desc;
+      renderProducts();
+      updateMannequin();
+    }
+
+    function rotatePreview() {
+      rotation = (rotation + 18) % 360;
+      updateMannequin();
+    }
+
+    function toggleAutoRotate() {
+      autoRotate = !autoRotate;
+      toggleRotateBtn.textContent = autoRotate ? 'Parar giro' : 'Auto girar';
+      if (autoRotate) {
+        if (!rotateInterval) {
+          rotateInterval = setInterval(rotatePreview, 90);
+        }
+      } else if (rotateInterval) {
+        clearInterval(rotateInterval);
+        rotateInterval = null;
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    tabBar.addEventListener('click', (event) => {
+      const button = event.target.closest('.tab-btn');
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderTabs();
+      renderProducts();
+    });
+
+    productGrid.addEventListener('click', (event) => {
+      const card = event.target.closest('.product-card');
+      if (!card) return;
+      const product = products.find(item => item.id === Number(card.dataset.id));
+      if (product) selectProduct(product);
+    });
+
+    [skinColor, garmentColor].forEach((element) => {
+      element.addEventListener('input', updateMannequin);
+      element.addEventListener('change', updateMannequin);
+    });
+
+    buyBtn.addEventListener('click', () => showToast(`Adicionado: ${selectedProduct.name}`));
+    rotateBtn.addEventListener('click', () => {
+      rotation = (rotation + 18) % 360;
+      updateMannequin();
+    });
+    toggleRotateBtn.addEventListener('click', toggleAutoRotate);
+
+    renderTabs();
+    renderProducts();
+    selectProduct(selectedProduct);
+    toggleAutoRotate();
+  </script>
+</body>
+</html>

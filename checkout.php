@@ -150,14 +150,14 @@ session_start();
                         <p class="item-eta">Entrega: ${item.eta || '10-20 dias'}</p>
                     </div>
                     <div class="item-quantity">
-                        <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <button onclick="updateQuantity('${item.id}', -1)">-</button>
                         <input type="number" value="${item.quantity}" readonly>
-                        <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                        <button onclick="updateQuantity('${item.id}', 1)">+</button>
                     </div>
                     <div class="item-total">
                         R$ ${(item.price * item.quantity).toFixed(2)}
                     </div>
-                    <button onclick="removeItem(${item.id})" class="btn-remove">
+                    <button onclick="removeItem('${item.id}')" class="btn-remove">
                         <i class="fas fa-trash"></i>
                     </button>
                 </div>
@@ -168,11 +168,12 @@ session_start();
 
         function updateQuantity(itemId, change) {
             let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
-            const item = cart.find(i => i.id === itemId);
+            const normalizedId = String(itemId);
+            const item = cart.find(i => String(i.id) === normalizedId);
             if (item) {
                 item.quantity += change;
                 if (item.quantity <= 0) {
-                    cart = cart.filter(i => i.id !== itemId);
+                    cart = cart.filter(i => String(i.id) !== normalizedId);
                 }
                 localStorage.setItem('quielstyle_cart', JSON.stringify(cart));
                 loadCart();
@@ -181,7 +182,8 @@ session_start();
 
         function removeItem(itemId) {
             let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
-            cart = cart.filter(i => i.id !== itemId);
+            const normalizedId = String(itemId);
+            cart = cart.filter(i => String(i.id) !== normalizedId);
             localStorage.setItem('quielstyle_cart', JSON.stringify(cart));
             loadCart();
             showNotification('Produto removido do carrinho', 2000);

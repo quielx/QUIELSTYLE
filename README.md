@@ -1,17 +1,24 @@
 # QUIELSTYLE
 
-Projeto de loja virtual com PHP, MySQL e fluxo de login/cadastro.
+Projeto de loja virtual com PHP, SQLite e fluxo de login/cadastro.
 
-## Como rodar no XAMPP/WAMP
+## Como rodar localmente
 
-1. Coloque a pasta do projeto na pasta htdocs do XAMPP/WAMP.
-2. Inicie o Apache e o MySQL.
-3. Crie o banco e a tabela executando o script em [banco.sql](banco.sql).
+1. Instale o PHP 8.x e o Apache/XAMPP.
+2. Coloque a pasta do projeto na pasta htdocs do XAMPP.
+3. Inicie o Apache.
 4. Acesse:
    - http://localhost/LOJA/index.php
    - http://localhost/LOJA/login.php
    - http://localhost/LOJA/checkout.php
 
-## Configuração do banco
+## Banco de dados
 
-Edite [config/conexao.php](config/conexao.php) se o usuário ou senha do MySQL forem diferentes.
+O projeto agora utiliza SQLite automaticamente. O arquivo de banco é criado em [data/loja.sqlite](data/loja.sqlite) na primeira execução.
+
+## Funcionalidades corrigidas
+
+- Login e cadastro funcionando com senha criptografada.
+- Catálogo carregando via API interna.
+- Carrinho e checkout com atualização via localStorage.
+- Painel administrativo para inserir e remover produtos.
