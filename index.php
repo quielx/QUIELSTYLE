@@ -10,6 +10,14 @@ session_start();
     <title>QUIELSTYLE</title>
 </head>
 <body>
+    <div class="store-announcement">
+        <a href="https://maps.google.com/?q=Rua+Guajajaras+486+São+José+Dores+do+Indaiá+MG" target="_blank" rel="noopener">
+            <i class="fas fa-location-dot"></i>
+            Rua Guajajaras, 486 - São José - Dores do Indaiá/MG
+        </a>
+        <span><i class="fas fa-store"></i> Atendimento presencial</span>
+    </div>
+
     <nav>
         <div class="nav-brand" onclick="window.location.href='index.php'">QUIELSTYLE</div>
         <div class="nav-links">
@@ -38,88 +46,25 @@ session_start();
     <section class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Bem-vindo a QUIELSTYLE</h1>
-            <p class="subtitle">A sua nova virtual de moda street</p>
-            <p class="description">Qualidade, estilo e conforto para todos os estilos de vida e pessoas</p>
-            <button class="cta-button">Explorar Coleção</button>
+            <span class="hero-eyebrow">NOVA COLEÇÃO • ENCONTRE O SEU ESTILO</span>
+            <h1>Moda com identidade.<br>Preço com propósito.</h1>
+            <p class="subtitle">Peças selecionadas para quem gosta de se vestir com personalidade.</p>
+            <p class="description">Masculino, feminino e acessórios reunidos em uma curadoria moderna, com atendimento próximo de você.</p>
+            <div class="hero-actions">
+                <button class="cta-button"><span>Explorar coleção</span><i class="fas fa-arrow-right"></i></button>
+                <a class="store-location" href="https://maps.google.com/?q=Rua+Guajajaras+486+São+José+Dores+do+Indaiá+MG" target="_blank" rel="noopener">
+                    <i class="fas fa-location-dot"></i>
+                    <span><strong>Visite nossa loja</strong><small>Rua Guajajaras, 486 - Dores do Indaiá/MG</small></span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <section class="mannequin-showcase reveal-on-scroll" id="mannequinShowcase">
-        <div class="showcase-copy">
-            <span class="showcase-badge">Experiência QuielStyle</span>
-            <h2>Veja cada peça ganhar vida no manequim</h2>
-            <p>Escolha a cor do manequim, altere a cor da roupa e experimente os looks da coleção antes de comprar.</p>
-
-            <div class="showcase-controls">
-                <label>
-                    Cor do manequim
-                    <input id="skinColor" type="color" value="#f2c8a2">
-                </label>
-                <label>
-                    Cor da roupa
-                    <input id="garmentColor" type="color" value="#4f46e5">
-                </label>
-            </div>
-
-            <div class="outfit-gallery" id="outfitGallery">
-                <button class="outfit-tile active" data-look="camisa" data-title="Camisa Oversized" data-price="R$ 149" data-desc="Modelagem ampla e confortável, perfeita para looks urbanos." data-image="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" alt="Camisa Oversized">
-                    <span>Camisa</span>
-                </button>
-                <button class="outfit-tile" data-look="jaqueta" data-title="Jaqueta Premium" data-price="R$ 289" data-desc="Estilo urbano com acabamento sofisticado e estrutura impecável." data-image="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Jaqueta Premium">
-                    <span>Jaqueta</span>
-                </button>
-                <button class="outfit-tile" data-look="vestido" data-title="Vestido Midi" data-price="R$ 229" data-desc="Elegância leve para quem quer um visual refinado e moderno." data-image="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80" alt="Vestido Midi">
-                    <span>Vestido</span>
-                </button>
-                <button class="outfit-tile" data-look="calca" data-title="Calça Slim" data-price="R$ 179" data-desc="Silhueta elegante e versátil para o seu dia a dia." data-image="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Calça Slim">
-                    <span>Calça</span>
-                </button>
-                <button class="outfit-tile" data-look="tenis" data-title="Tênis Street" data-price="R$ 199" data-desc="Conforto e presença visual para completar qualquer look." data-image="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80">
-                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80" alt="Tênis Street">
-                    <span>Tênis</span>
-                </button>
-            </div>
-
-            <div class="look-preview-card">
-                <img id="previewImage" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" alt="Peça selecionada">
-                <div class="preview-info">
-                    <h3 id="previewTitle">Camisa Oversized</h3>
-                    <p id="previewDesc">Modelagem ampla e confortável, perfeita para looks urbanos.</p>
-                    <div class="preview-meta">
-                        <span id="previewPrice">R$ 149</span>
-                        <button class="btn-cart-inline" id="addToCartBtn">Adicionar ao carrinho</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="showcase-visual">
-            <div class="mannequin-shell">
-                <div class="mannequin-3d" id="mannequin">
-                    <div class="shadow"></div>
-                    <div class="head"></div>
-                    <div class="body"></div>
-                    <div class="arm arm-left"></div>
-                    <div class="arm arm-right"></div>
-                    <div class="leg leg-left"></div>
-                    <div class="leg leg-right"></div>
-                    <div class="foot foot-left"></div>
-                    <div class="foot foot-right"></div>
-
-                    <div class="garment garment-top"></div>
-                    <div class="garment garment-bottom"></div>
-                    <div class="garment garment-dress-top"></div>
-                    <div class="garment garment-dress-bottom"></div>
-                    <div class="garment garment-shoe garment-shoe-left"></div>
-                    <div class="garment garment-shoe garment-shoe-right"></div>
-                </div>
-            </div>
-        </div>
+    <section class="benefit-bar" aria-label="Benefícios da loja">
+        <article><i class="fas fa-shirt"></i><div><strong>Curadoria exclusiva</strong><span>Peças escolhidas a mão</span></div></article>
+        <article><i class="fas fa-tags"></i><div><strong>Preços especiais</strong><span>Ofertas novas toda semana</span></div></article>
+        <article><i class="fas fa-store"></i><div><strong>Loja em Dores do Indaiá</strong><span>Atendimento presencial</span></div></article>
+        <article><i class="fas fa-bag-shopping"></i><div><strong>Compra fácil</strong><span>Catálogo direto e rápido</span></div></article>
     </section>
 
     <section class="product-section" id="produtos">
@@ -157,13 +102,26 @@ session_start();
     </section>
 
     <section class="contact">
-        <h2>Entre em Contato</h2>
-        <p>Tem dúvidas? Fale conosco!</p>
-        <ul>
-            <li><a href="mailto:contato@quielstyle.com">contato@quielstyle.com</a></li>
-        </ul>
+        <div class="contact-copy">
+            <span class="contact-eyebrow">VENHA NOS CONHECER</span>
+            <h2>Sua próxima peça está aqui</h2>
+            <p>Visite a QUIELSTYLE e encontre estilo, qualidade e atendimento próximo em Dores do Indaiá.</p>
+        </div>
+        <div class="contact-actions">
+            <a class="contact-location" href="https://maps.google.com/?q=Rua+Guajajaras+486+São+José+Dores+do+Indaiá+MG" target="_blank" rel="noopener">
+                <i class="fas fa-location-dot"></i>
+                <span><strong>Rua Guajajaras, 486</strong><small>São José - Dores do Indaiá/MG</small></span>
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+            <a class="contact-email" href="mailto:contato@quielstyle.com">
+                <i class="fas fa-envelope"></i> contato@quielstyle.com
+            </a>
+        </div>
     </section>
 
+    <script>
+        window.quielstyleUser = <?php echo json_encode($_SESSION['usuario'] ?? null, JSON_UNESCAPED_UNICODE); ?>;
+    </script>
     <script src="arte.js"></script>
 </body>
 </html>

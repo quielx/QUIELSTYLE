@@ -4,13 +4,13 @@ Projeto de loja virtual com PHP, SQLite e fluxo de login/cadastro.
 
 ## Como rodar localmente
 
-1. Instale o PHP 8.x e o Apache/XAMPP.
-2. Coloque a pasta do projeto na pasta htdocs do XAMPP.
-3. Inicie o Apache.
-4. Acesse:
-   - http://localhost/LOJA/index.php
-   - http://localhost/LOJA/login.php
-   - http://localhost/LOJA/checkout.php
+1. Instale o PHP 8.x com a extensão SQLite habilitada.
+2. Na pasta do projeto, execute `start-site.bat`.
+3. Acesse http://127.0.0.1:8080/
+
+Também é possível iniciar manualmente:
+
+`php -S 127.0.0.1:8080 -t "C:\Riot Games\LOJA"`
 
 ## Banco de dados
 

@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeUserStatus();
     initializeCartIcon();
     initializeCatalogControls();
-    initializeMannequinSection();
     await loadProducts();
     renderProducts();
 });
@@ -47,6 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function loadProducts() {
     try {
         const response = await fetch('api/produtos.php');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         products = Array.isArray(data.produtos) ? data.produtos : [];
         if (products.length === 0) {
@@ -122,7 +122,20 @@ function initializeCatalogControls() {
 // ===== INICIALIZAÇÃO DO USUÁRIO =====
 function initializeUserStatus() {
     const userIcon = document.querySelector('.user-status');
-    const user = JSON.parse(localStorage.getItem('quielstyle_user'));
+    let user = null;
+    try {
+        user = JSON.parse(localStorage.getItem('quielstyle_user'));
+    } catch (error) {
+        user = null;
+    }
+    if (!user && window.quielstyleUser) {
+        user = {
+            name: window.quielstyleUser.nome,
+            email: window.quielstyleUser.email,
+            id: window.quielstyleUser.id
+        };
+        localStorage.setItem('quielstyle_user', JSON.stringify(user));
+    }
 
     if (userIcon) {
         if (user) {
@@ -413,103 +426,6 @@ function initializeRevealSections() {
     sections.forEach(section => observer.observe(section));
 }
 
-function initializeMannequinSection() {
-    const skinColor = document.getElementById('skinColor');
-    const garmentColor = document.getElementById('garmentColor');
-    const mannequin = document.getElementById('mannequin');
-    const outfitGallery = document.getElementById('outfitGallery');
-    const previewImage = document.getElementById('previewImage');
-    const previewTitle = document.getElementById('previewTitle');
-    const previewDesc = document.getElementById('previewDesc');
-    const previewPrice = document.getElementById('previewPrice');
-    const addToCartBtn = document.getElementById('addToCartBtn');
-    const mannequinShell = document.querySelector('.mannequin-shell');
-
-    if (!skinColor || !garmentColor || !mannequin || !outfitGallery) return;
-
-    const lookOptions = [
-        { look: 'camisa', title: 'Camisa Oversized', desc: 'Modelagem ampla e confortável, perfeita para looks urbanos.', price: 'R$ 149', priceValue: 149, color: '#4f46e5', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80' },
-        { look: 'jaqueta', title: 'Jaqueta Premium', desc: 'Estilo urbano com acabamento sofisticado e estrutura impecável.', price: 'R$ 289', priceValue: 289, color: '#1f2937', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80' },
-        { look: 'vestido', title: 'Vestido Midi', desc: 'Elegância leve para quem quer um visual refinado e moderno.', price: 'R$ 229', priceValue: 229, color: '#ec4899', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80' },
-        { look: 'calca', title: 'Calça Slim', desc: 'Silhueta elegante e versátil para o seu dia a dia.', price: 'R$ 179', priceValue: 179, color: '#2563eb', image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80' },
-        { look: 'tenis', title: 'Tênis Street', desc: 'Conforto e presença visual para completar qualquer look.', price: 'R$ 199', priceValue: 199, color: '#0f766e', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80' }
-    ];
-
-    let selectedLook = lookOptions[0];
-
-    function updatePreviewCard() {
-        if (!previewImage || !previewTitle || !previewDesc || !previewPrice) return;
-        previewImage.src = selectedLook.image;
-        previewImage.alt = selectedLook.title;
-        previewTitle.textContent = selectedLook.title;
-        previewDesc.textContent = selectedLook.desc;
-        previewPrice.textContent = selectedLook.price;
-    }
-
-    function updateMannequin() {
-        mannequin.style.setProperty('--skin', skinColor.value);
-        mannequin.style.setProperty('--garment', garmentColor.value || selectedLook.color);
-        mannequin.setAttribute('data-look', selectedLook.look);
-        updatePreviewCard();
-    }
-
-    [skinColor, garmentColor].forEach(input => {
-        input.addEventListener('input', updateMannequin);
-        input.addEventListener('change', updateMannequin);
-    });
-
-    outfitGallery.addEventListener('click', (event) => {
-        const tile = event.target.closest('.outfit-tile');
-        if (!tile) return;
-
-        const buttons = outfitGallery.querySelectorAll('.outfit-tile');
-        buttons.forEach(item => item.classList.remove('active'));
-        tile.classList.add('active');
-
-        const found = lookOptions.find(option => option.look === tile.getAttribute('data-look'));
-        if (found) {
-            selectedLook = found;
-            updateMannequin();
-        }
-    });
-
-    if (addToCartBtn) {
-        addToCartBtn.addEventListener('click', () => {
-            addToCart({
-                id: `look-${selectedLook.look}`,
-                name: selectedLook.title,
-                price: selectedLook.priceValue,
-                description: selectedLook.desc,
-                category: 'mannequin',
-                image: selectedLook.image,
-                supplier: 'QuielStyle',
-                eta: 'Pronto para vestir',
-                discount: 0,
-                rating: '4.9',
-                badge: 'Novo'
-            });
-            showNotification(`✓ ${selectedLook.title} adicionado ao carrinho!`);
-        });
-    }
-
-    if (mannequinShell) {
-        mannequinShell.addEventListener('mousemove', (event) => {
-            const rect = mannequinShell.getBoundingClientRect();
-            const offsetX = (event.clientX - rect.left) / rect.width - 0.5;
-            const offsetY = (event.clientY - rect.top) / rect.height - 0.5;
-            mannequinShell.style.setProperty('--rotate-y', `${(offsetX * 12).toFixed(1)}deg`);
-            mannequinShell.style.setProperty('--rotate-x', `${(-offsetY * 10).toFixed(1)}deg`);
-        });
-
-        mannequinShell.addEventListener('mouseleave', () => {
-            mannequinShell.style.setProperty('--rotate-y', '0deg');
-            mannequinShell.style.setProperty('--rotate-x', '0deg');
-        });
-    }
-
-    updateMannequin();
-}
-
 // ===== SMOOTH SCROLL =====
 function initializeSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -659,7 +575,13 @@ function updateSummary() {
 // Prosseguir para checkout
 function proceedCheckout() {
     const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
-    const user = JSON.parse(localStorage.getItem('quielstyle_user'));
+    let user = null;
+    try {
+        user = JSON.parse(localStorage.getItem('quielstyle_user'));
+    } catch (error) {
+        user = null;
+    }
+    if (!user) user = window.quielstyleUser || null;
 
     if (cart.length === 0) {
         showNotification('Seu carrinho está vazio', 2000);

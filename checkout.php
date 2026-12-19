@@ -100,32 +100,18 @@ session_start();
         </div>
     </section>
 
+    <script>
+        window.quielstyleUser = <?php echo json_encode($_SESSION['usuario'] ?? null, JSON_UNESCAPED_UNICODE); ?>;
+    </script>
     <script src="arte.js"></script>
     <script>
-        const sampleCart = [
-            {
-                id: 1,
-                name: 'kit 3 regata americana gringa premium ribana style street trap maromba academia carnaval',
-                price: 89.90,
-                quantity: 1,
-                image: '👕'
-            },
-            {
-                id: 2,
-                name: 'Calça Baggy Denim',
-                price: 159.90,
-                quantity: 1,
-                image: '👖'
-            }
-        ];
-
         document.addEventListener('DOMContentLoaded', () => {
             loadCart();
             updateSummary();
         });
 
         function loadCart() {
-            const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            const cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
             const cartItemsList = document.getElementById('cartItemsList');
 
             if (cart.length === 0) {
@@ -167,7 +153,7 @@ session_start();
         }
 
         function updateQuantity(itemId, change) {
-            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
             const normalizedId = String(itemId);
             const item = cart.find(i => String(i.id) === normalizedId);
             if (item) {
@@ -181,7 +167,7 @@ session_start();
         }
 
         function removeItem(itemId) {
-            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || sampleCart;
+            let cart = JSON.parse(localStorage.getItem('quielstyle_cart')) || [];
             const normalizedId = String(itemId);
             cart = cart.filter(i => String(i.id) !== normalizedId);
             localStorage.setItem('quielstyle_cart', JSON.stringify(cart));

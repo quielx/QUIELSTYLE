@@ -127,6 +127,9 @@ session_start();
         </div>
     </section>
 
+    <script>
+        window.quielstyleUser = <?php echo json_encode($_SESSION['usuario'] ?? null, JSON_UNESCAPED_UNICODE); ?>;
+    </script>
     <script src="arte.js"></script>
     <script>
         const feedbackMessage = document.getElementById('feedbackMessage');
